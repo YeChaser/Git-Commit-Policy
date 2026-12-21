@@ -1,0 +1,5 @@
+#!/bin/sh
+root=$(git rev-parse --show-toplevel)
+exec python3 "$root/.commitkit/scripts/commit_lint.py" \
+  --message-file "$1" \
+  --policy "$root/.commitkit/policy/commit-policy.yml"

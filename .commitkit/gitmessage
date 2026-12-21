@@ -1,0 +1,30 @@
+# ───────────────────────────────────────────────────────────────
+# Subject: <type>(<scope>): <one-line summary>
+#   type  = fix | feat | revert | build | docs | refactor | perf | test | chore
+#   scope = core | net | cli | api | auth | storage | config | ci | build | docs
+# Body:
+#   fix    requires Symptom / Root-Cause / Changes
+#   feat   requires Requirement (or Background) / Design (or Solution) / Changes
+#   revert requires Reason / Impact
+# Trailers: must be the last paragraph;
+#   fix    requires Fix-ID + Severity + Affected
+#   feat   requires Req-ID + Affected
+# Guide: .commitkit/docs/commit-guide.md
+# ───────────────────────────────────────────────────────────────
+fix(scope): one-line summary
+
+Symptom:
+
+Root-Cause:
+
+Changes:
+
+# Trailers (uncomment and fill in; must be the final paragraph)
+# Fix-ID: PROJ-YYYYMMDD-slug
+# Severity: P0|P1|P2|P3
+# Affected: main, release/v2.0
+# Not-Affected: release/v1.x reason="not applicable to v1.x architecture"
+# Backport-Of: <sha>          # cherry-pick / backport only
+# Revert-Fix-ID: <id>         # revert only
+# Fix-Part: <n>               # multi-commit series (1, 2, 3..., no denominator)
+# Vendor-Sync: <version>      # upstream / vendor sync only

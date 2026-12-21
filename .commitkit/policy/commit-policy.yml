@@ -1,0 +1,50 @@
+version: 1
+
+id_patterns:
+  fix: "^([A-Z][A-Z0-9]*-\\d{8}-[a-z0-9][a-z0-9-]*|[A-Z][A-Z0-9]*(-[A-Z0-9]+)*-\\d+)$"
+  req: "^([A-Z][A-Z0-9]*-REQ-\\d{8}-[a-z0-9][a-z0-9-]*|[A-Z][A-Z0-9]*(-[A-Z0-9]+)*-\\d+)$"
+
+required_trailers:
+  default: [Fix-ID, Severity, Affected]
+  fix: [Fix-ID, Severity, Affected]
+  feat: [Req-ID, Affected]
+  revert: [Revert-Fix-ID, Severity]
+  build: []
+  docs: []
+  chore: []
+  test: []
+  refactor: []
+  perf: []
+
+required_sections:
+  fix: [Symptom, Root-Cause, Changes]
+  feat:
+    - [Requirement, Background]
+    - [Design, Solution]
+    - [Changes]
+  revert: [Reason, Impact]
+
+# Uniqueness and traceability enforcement flags
+enforce_unique_id_per_branch: true
+verify_backport_source: true
+require_backport_of: true
+require_revert_fix_id: true
+enforce_trailer_order: true
+allow_git_revert_subject: true
+
+# Allowed branch name regex (supports main, develop, release_*, and slash-separated names)
+branch_name_pattern: "^(main|master|develop[A-Za-z0-9._-]*|release_[A-Za-z0-9._-]+|[A-Za-z][A-Za-z0-9._-]*/[A-Za-z0-9._/-]+)$"
+# Multi-commit part number pattern (positive integer without denominator: 1, 2, 3...)
+fix_part_pattern: "^[1-9][0-9]*$"
+
+# Compound exemption: allow automated release-bot commits only when touching release metadata files
+exempt_rules:
+  - author_contains: "release-bot"
+    subject_regex: "^Bump release version "
+    paths_only: ["version.yml", "CHANGELOG.md"]
+  - subject_regex: "^Merge "
+  - subject_regex: "^Revert \"Merge"
+
+emergency:
+  trailer: Emergency
+  allow_missing_sections: true

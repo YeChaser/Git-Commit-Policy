@@ -1,0 +1,9 @@
+#!/bin/sh
+# Non-blocking reminder: some Git versions skip commit-msg during cherry-pick / revert.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+msg=$(git log -1 --format=%B HEAD 2>/dev/null) || exit 0
+if ! printf '%s\n' "$msg" | python3 "$root/.commitkit/scripts/commit_lint.py" \
+    --message-file - --policy "$root/.commitkit/policy/commit-policy.yml" >/dev/null 2>&1; then
+  echo "WARN: HEAD commit does not comply with the repository commit policy (cherry-pick/revert may skip commit-msg). Run 'git commit --amend' to fix it before pushing." >&2
+fi
+exit 0

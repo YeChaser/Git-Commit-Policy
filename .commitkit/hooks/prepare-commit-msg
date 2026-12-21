@@ -1,0 +1,4 @@
+#!/bin/sh
+# Prefill/normalize commit messages only; never block commits on error.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+python3 "$root/.commitkit/scripts/prepare_commit_msg.py" "$@" || exit 0

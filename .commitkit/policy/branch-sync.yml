@@ -1,0 +1,26 @@
+version: 1
+
+branches:
+  # Active development / mainline branches: fix and feat must be evaluated for sync
+  active:
+    - name: main
+      role: mainline
+      owner: maintainers
+    - name: develop
+      role: integration
+      owner: maintainers
+    - name: release/v2.0
+      role: current_release
+      owner: release-team
+
+  # Maintenance branches: only P0/P1 critical fixes are backported as needed
+  maintenance:
+    - name: release/v1.x
+      owner: release-team
+    - name: support/lts-1.0
+      owner: lts-team
+
+  # Frozen / archived branches: excluded from Affected; recommend read-only protection
+  archive:
+    - master
+    - legacy/v0.x
